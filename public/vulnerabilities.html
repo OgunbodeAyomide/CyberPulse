@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberPulse | Vulnerabilities</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="logo" href="index.html">Cyber<span>Pulse</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="vulnerabilities.html" class="active">Vulnerabilities</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="help.html">Help</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container section">
+    <h1>Vulnerabilities</h1>
+    <p class="muted">Search by software, keyword, or CVE ID (e.g. CVE-2021-44228).</p>
+
+    <!-- Reloads this page with the filters in the URL -->
+    <form class="filter-form" id="filter-form" action="vulnerabilities.html" method="get">
+      <div class="field field-grow">
+        <label for="keyword">Search</label>
+        <input type="search" id="keyword" name="keyword" placeholder="e.g. Microsoft, Chrome, log4j">
+      </div>
+      <div class="field">
+        <label for="severity">Severity</label>
+        <select id="severity" name="severity">
+          <option value="">All</option>
+          <option value="CRITICAL">Critical</option>
+          <option value="HIGH">High</option>
+          <option value="MEDIUM">Medium</option>
+          <option value="LOW">Low</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="days">Published</label>
+        <select id="days" name="days">
+          <option value="">Any time</option>
+          <option value="7">Last 7 days</option>
+          <option value="30">Last 30 days</option>
+          <option value="120">Last 120 days</option>
+        </select>
+      </div>
+      <button type="submit" class="btn">Search</button>
+    </form>
+
+    <section class="section-flush">
+      <div class="section-header">
+        <h2 id="results-title">Results</h2>
+        <p class="muted" id="results-count"></p>
+      </div>
+      <p class="muted" id="results-status">Loading…</p>
+      <div class="cve-grid" id="results"></div>
+    </section>
+
+    <section class="section-flush">
+      <div class="section-header">
+        <h2>Saved Vulnerabilities</h2>
+        <p class="muted" id="saved-count"></p>
+      </div>
+      <p class="muted" id="saved-status">Loading saved vulnerabilities…</p>
+      <div class="cve-grid" id="saved-list"></div>
+    </section>
+  </main>
+
+  <!-- Details popup, filled in by openDetails() -->
+  <dialog class="details-dialog" id="details-dialog">
+    <div class="dialog-header">
+      <h2 id="details-title"></h2>
+      <button type="button" class="btn btn-secondary btn-small" id="details-close" aria-label="Close">✕</button>
+    </div>
+    <div id="details-body"></div>
+
+    <form class="save-form" id="save-form">
+      <label for="save-note">Add a note (optional)</label>
+      <textarea id="save-note" maxlength="500" rows="3" placeholder="e.g. Check if our servers use this version"></textarea>
+      <div class="save-row">
+        <button type="submit" class="btn">Save</button>
+        <span class="muted" id="save-status" role="status"></span>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>CyberPulse · Data from the <a href="https://nvd.nist.gov/" target="_blank" rel="noopener">National Vulnerability Database</a></p>
+    </div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/vulnerabilities.js"></script>
+</body>
+</html>
