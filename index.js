@@ -69,6 +69,41 @@ app.get('/api/cves', async (req, res) => {
   }
 });
 
+// Cached severity counts, refreshed at most once an hour
+const CACHE_TIME = 60 * 60 * 1000;
+let statsCache = { data: null, time: 0 };
+
+// GET /api/stats
+// Returns the number of CVEs for each severity level
+app.get('/api/stats', async (req, res) => {
+  if (statsCache.data && Date.now() - statsCache.time < CACHE_TIME) {
+    return res.json(statsCache.data);
+  }
+
+  try {
+    // resultsPerPage=1 since only totalResults is used
+    const responses = await Promise.all(
+      SEVERITIES.map((level) => fetchNvd({ cvssV3Severity: level, resultsPerPage: 1 }))
+    );
+
+    const counts = {};
+    SEVERITIES.forEach((level, i) => {
+      counts[level] = responses[i].totalResults;
+    });
+
+    statsCache = { data: { counts, updated: new Date().toISOString() }, time: Date.now() };
+    res.json(statsCache.data);
+  } catch (error) {
+    console.error(error.message);
+
+    // Falls back to the last cached counts if NVD fails
+    if (statsCache.data) {
+      return res.json(statsCache.data);
+    }
+    res.status(502).json({ error: 'Could not get stats from NVD. Please try again in a moment.' });
+  }
+});
+
 // Starts the server only when run with `node index.js`
 if (require.main === module) {
   app.listen(PORT, () => {
