@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberPulse | About</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="logo" href="index.html">Cyber<span>Pulse</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="vulnerabilities.html">Vulnerabilities</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="help.html">Help</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container section prose">
+    <h1>About CyberPulse</h1>
+
+    <section>
+      <h2>What Is CyberPulse?</h2>
+      <p>
+        CyberPulse is a web application that collects publicly available cybersecurity
+        vulnerability data and presents it in a simpler, more visual way. Users can search
+        for vulnerabilities or software products, see how severe they are, view affected
+        products, and save vulnerabilities to review later.
+      </p>
+      <p>
+        CyberPulse does not replace professional cybersecurity tools. It makes existing
+        public vulnerability information easier to find, understand, and explore.
+      </p>
+    </section>
+
+    <section>
+      <h2>The Problem</h2>
+      <p>
+        New vulnerabilities are constantly being discovered in software, operating systems,
+        websites, and other technologies. The information is public, but it is spread across
+        large, technical databases. For people who are not cybersecurity experts, it is hard
+        to tell which vulnerabilities matter and what they mean.
+      </p>
+    </section>
+
+    <section>
+      <h2>Who Is It For?</h2>
+      <div class="info-grid">
+        <div class="card">
+          <h3>Everyday Users</h3>
+          <p>People who want to know whether software they use has known vulnerabilities.</p>
+        </div>
+        <div class="card">
+          <h3>Small Businesses</h3>
+          <p>Teams without a dedicated security staff that still need to know about risks.</p>
+        </div>
+        <div class="card">
+          <h3>IT Professionals</h3>
+          <p>System administrators checking for vulnerabilities that affect their systems.</p>
+        </div>
+        <div class="card">
+          <h3>Cybersecurity Students</h3>
+          <p>Students looking for an easier way to explore real-world security data.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Where Does the Data Come From?</h2>
+      <p>
+        All vulnerability data comes from the
+        <a href="https://nvd.nist.gov/" target="_blank" rel="noopener">National Vulnerability Database (NVD)</a>,
+        maintained by the National Institute of Standards and Technology (NIST). The NVD is the
+        U.S. government's official database of publicly known vulnerabilities, called CVEs
+        (Common Vulnerabilities and Exposures).
+      </p>
+      <p>
+        CyberPulse uses the NVD CVE API 2.0 to get each vulnerability's CVE ID, description,
+        severity score, publication dates, status, and affected products. Saved vulnerabilities
+        and notes are stored in a Supabase database.
+      </p>
+    </section>
+
+    <section>
+      <h2>Why Does It Matter?</h2>
+      <p>
+        Cybersecurity vulnerabilities can affect anyone who uses computers, software, or online
+        services. Making this information easier to understand helps people become aware of
+        potential risks and make better decisions about the software they rely on.
+      </p>
+    </section>
+
+    <section>
+      <h2>Team</h2>
+      <p>Ayomikun Ogunmolasuyi and Ayomide Ogunbode, INST 377.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>CyberPulse · Data from the <a href="https://nvd.nist.gov/" target="_blank" rel="noopener">National Vulnerability Database</a></p>
+    </div>
+  </footer>
+</body>
+</html>

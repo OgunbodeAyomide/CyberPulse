@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberPulse | Help</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="logo" href="index.html">Cyber<span>Pulse</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="vulnerabilities.html">Vulnerabilities</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="help.html" class="active">Help</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container section prose">
+    <h1>Help</h1>
+    <p class="muted">How to search for vulnerabilities and understand the results.</p>
+
+    <section>
+      <h2>Using CyberPulse</h2>
+      <ol class="steps">
+        <li>
+          <h3>Search</h3>
+          <p>
+            Enter the name of a software product (like <em>Chrome</em> or <em>log4j</em>) or a
+            CVE ID (like <em>CVE-2021-44228</em>) into the search bar on the Home or
+            Vulnerabilities page.
+          </p>
+        </li>
+        <li>
+          <h3>Filter the Results</h3>
+          <p>
+            On the Vulnerabilities page, use <strong>Severity</strong> to show only Critical,
+            High, Medium, or Low vulnerabilities, and <strong>Published</strong> to show only
+            recent ones.
+          </p>
+        </li>
+        <li>
+          <h3>Select a Result</h3>
+          <p>Click any vulnerability card to open its full details.</p>
+        </li>
+        <li>
+          <h3>Review the Information</h3>
+          <p>
+            The details show the CVE ID, severity, CVSS score, status, affected products,
+            publication date, description, and links to more information.
+          </p>
+        </li>
+        <li>
+          <h3>Save It</h3>
+          <p>
+            Add an optional note and click <strong>Save</strong>. Saved vulnerabilities appear
+            at the bottom of the Vulnerabilities page, where you can remove them at any time.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Reading Severity Scores</h2>
+      <p>
+        Each vulnerability has a CVSS (Common Vulnerability Scoring System) score from 0 to 10.
+        The higher the score, the more damage an attacker could do by exploiting it.
+      </p>
+      <ul class="severity-list">
+        <li><span class="badge badge-critical">CRITICAL</span> 9.0 – 10.0: easy to exploit and can lead to full system takeover.</li>
+        <li><span class="badge badge-high">HIGH</span> 7.0 – 8.9: serious impact; should be patched quickly.</li>
+        <li><span class="badge badge-medium">MEDIUM</span> 4.0 – 6.9: harder to exploit or has limited impact.</li>
+        <li><span class="badge badge-low">LOW</span> 0.1 – 3.9: minor impact.</li>
+        <li><span class="badge">UNKNOWN</span> The NVD has not scored this vulnerability yet.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Understanding CVE Details</h2>
+      <dl class="glossary">
+        <dt>CVE ID</dt>
+        <dd>A unique ID for each vulnerability, in the format CVE-YEAR-NUMBER.</dd>
+        <dt>Status</dt>
+        <dd>
+          Where the NVD is in reviewing the vulnerability. <em>Analyzed</em> means it has been
+          reviewed; <em>Awaiting Analysis</em> or <em>Received</em> means it is new and may not
+          have a score yet; <em>Modified</em> means it changed after review.
+        </dd>
+        <dt>Affected Products</dt>
+        <dd>The vendor and software that contain the vulnerability.</dd>
+        <dt>Published / Last Modified</dt>
+        <dd>When the vulnerability was added to the NVD and when it was last updated.</dd>
+        <dt>References</dt>
+        <dd>Links to advisories, patches, and reports with more information.</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Troubleshooting</h2>
+      <ul>
+        <li><strong>Search is slow:</strong> the NVD can take 10–20 seconds to respond.</li>
+        <li>
+          <strong>"Could not get data from NVD":</strong> the NVD limits how many requests can be
+          made at once. Wait 30 seconds and try again.
+        </li>
+        <li>
+          <strong>Old results for a keyword:</strong> choose a range under <em>Published</em> to
+          see recent vulnerabilities first.
+        </li>
+      </ul>
+    </section>
+
+    <section class="disclaimer card">
+      <p>
+        CyberPulse is an informational and educational tool. It does not replace professional
+        cybersecurity advice.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>CyberPulse · Data from the <a href="https://nvd.nist.gov/" target="_blank" rel="noopener">National Vulnerability Database</a></p>
+    </div>
+  </footer>
+</body>
+</html>
