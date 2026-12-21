@@ -1,113 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CyberPulse | Home</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberPulse | Home</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav container">
-      <a class="logo" href="index.html">Cyber<span>Pulse</span></a>
-      <ul class="nav-links">
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="vulnerabilities.html">Vulnerabilities</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="help.html">Help</a></li>
-      </ul>
-    </nav>
-  </header>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="logo" href="index.html">Cyber<span>Pulse</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="vulnerabilities.html">Vulnerabilities</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="help.html">Help</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <h1>CYBERPULSE</h1>
-        <p class="tagline">Understand today's cybersecurity threats.</p>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>CYBERPULSE</h1>
+        <p class="tagline">Understand today's cybersecurity threats.</p>
 
-        <!-- Submits to vulnerabilities.html?keyword=... -->
-        <form class="search-form" action="vulnerabilities.html" method="get">
-          <label for="keyword" class="visually-hidden">Search</label>
-          <input type="search" id="keyword" name="keyword"
-                 placeholder="Search for a vulnerability or software..." required>
-          <button type="submit" class="btn">Search</button>
-        </form>
-      </div>
-    </section>
+        <!-- Submits to vulnerabilities.html?keyword=... -->
+        <form class="search-form" action="vulnerabilities.html" method="get">
+          <label for="keyword" class="visually-hidden">Search</label>
+          <input type="search" id="keyword" name="keyword"
+                 placeholder="Search for a vulnerability or software..." required>
+          <button type="submit" class="btn">Search</button>
+        </form>
+      </div>
+    </section>
 
-    <section class="container section">
-      <div class="section-header">
-        <h2>Vulnerabilities by Severity</h2>
-        <p class="muted" id="stats-updated"></p>
-      </div>
+    <section class="container section">
+      <div class="section-header">
+        <h2>Vulnerabilities by Severity</h2>
+        <p class="muted" id="stats-updated"></p>
+      </div>
 
-      <div class="stat-grid" id="stat-grid">
-        <div class="stat-card stat-critical">
-          <span class="stat-label">Critical</span>
-          <span class="stat-value" data-level="CRITICAL">…</span>
-        </div>
-        <div class="stat-card stat-high">
-          <span class="stat-label">High</span>
-          <span class="stat-value" data-level="HIGH">…</span>
-        </div>
-        <div class="stat-card stat-medium">
-          <span class="stat-label">Medium</span>
-          <span class="stat-value" data-level="MEDIUM">…</span>
-        </div>
-        <div class="stat-card stat-low">
-          <span class="stat-label">Low</span>
-          <span class="stat-value" data-level="LOW">…</span>
-        </div>
-      </div>
+      <div class="stat-grid" id="stat-grid">
+        <div class="stat-card stat-critical">
+          <span class="stat-label">Critical</span>
+          <span class="stat-value" data-level="CRITICAL">…</span>
+        </div>
+        <div class="stat-card stat-high">
+          <span class="stat-label">High</span>
+          <span class="stat-value" data-level="HIGH">…</span>
+        </div>
+        <div class="stat-card stat-medium">
+          <span class="stat-label">Medium</span>
+          <span class="stat-value" data-level="MEDIUM">…</span>
+        </div>
+        <div class="stat-card stat-low">
+          <span class="stat-label">Low</span>
+          <span class="stat-value" data-level="LOW">…</span>
+        </div>
+      </div>
 
-      <div class="card chart-card">
-        <canvas id="severity-chart" aria-label="Bar chart of vulnerabilities by severity" role="img"></canvas>
-      </div>
-      <p class="error" id="stats-error" hidden></p>
-    </section>
+      <div class="card chart-card">
+        <canvas id="severity-chart" aria-label="Bar chart of vulnerabilities by severity" role="img"></canvas>
+      </div>
+      <p class="error" id="stats-error" hidden></p>
+    </section>
 
-    <section class="container section">
-      <div class="section-header">
-        <h2>Recently Published</h2>
-        <a href="vulnerabilities.html">View all →</a>
-      </div>
+    <section class="container section">
+      <div class="section-header">
+        <h2>Recently Published</h2>
+        <a href="vulnerabilities.html">View all →</a>
+      </div>
 
-      <p class="muted" id="recent-status">Loading recent vulnerabilities…</p>
-      <div class="carousel" id="recent-carousel" hidden>
-        <div class="swiper" id="recent-swiper">
-          <div class="swiper-wrapper" id="recent-list"></div>
-        </div>
-        <div class="swiper-button-prev"></div>
-        <div class="swiper-button-next"></div>
-        <div class="swiper-pagination"></div>
-      </div>
-    </section>
+      <p class="muted" id="recent-status">Loading recent vulnerabilities…</p>
+      <div class="carousel" id="recent-carousel" hidden>
+        <div class="swiper" id="recent-swiper">
+          <div class="swiper-wrapper" id="recent-list"></div>
+        </div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </section>
 
-    <section class="container section">
-      <h2>What Do the Severity Levels Mean?</h2>
-      <p class="muted">
-        Each vulnerability gets a CVSS score from 0 to 10. The higher the score,
-        the more damage an attacker could do by exploiting it.
-      </p>
-      <ul class="severity-list">
-        <li><span class="badge badge-critical">CRITICAL</span> 9.0 – 10.0: easy to exploit and can lead to full system takeover.</li>
-        <li><span class="badge badge-high">HIGH</span> 7.0 – 8.9: serious impact; should be patched quickly.</li>
-        <li><span class="badge badge-medium">MEDIUM</span> 4.0 – 6.9: harder to exploit or has limited impact.</li>
-        <li><span class="badge badge-low">LOW</span> 0.1 – 3.9: minor impact.</li>
-      </ul>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>CyberPulse · Data from the <a href="https://nvd.nist.gov/" target="_blank" rel="noopener">National Vulnerability Database</a></p>
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="js/utils.js"></script>
-  <script src="js/home.js"></script>
-</body>
-</html>
+    <section class="container section">
+      <h2>What Do the Severity Levels Mean?</h2>
+      <p class="muted">
+        Each vulnerability gets a CVSS score from 0 to 10. The higher the score,
+        the more damage an attacker could do by exploiting it.
+      </p>
+      <ul class="severity-list">
+        <li><span class="badge badge-critical">CRITICAL</span> 9.0 – 10.0: easy to exploit and can lead to full system takeover.</li>
+        <li><span class="badge badge-high">HIGH</span> 7.0 – 8.9: serious impact; should be patched quickly.</li>
+        <li><span class="badge badge-medium">MEDIUM</span> 4.0 – 6.9: harder to exploit or has limited impact.</li>
+        <li><span class="badge badge-low">LOW</span> 0.1 – 3.9: minor impact.</li>
+      </ul>
+    </section>
+  </main>
