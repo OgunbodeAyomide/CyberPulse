@@ -12,3 +12,7 @@ create table if not exists saved_vulnerabilities (
 
 -- RLS with no policies blocks public access; the server uses the secret key, which bypasses RLS
 alter table saved_vulnerabilities enable row level security;
+
+-- Gives the server's role (secret key) access to the table
+grant select, insert, delete on table saved_vulnerabilities to service_role;
+grant usage, select on sequence saved_vulnerabilities_id_seq to service_role;
